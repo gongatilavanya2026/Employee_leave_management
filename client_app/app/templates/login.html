@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Sign in | LeaveDesk{% endblock %}
+{% block auth_content %}
+<div class="auth-layout">
+  <section class="auth-intro">
+    <div class="eyebrow">EMPLOYEE EXPERIENCE</div>
+    <h1>Time away,<br><span>made simple.</span></h1>
+    <p>Manage leave requests, follow approvals and stay up to date with your team — all in one place.</p>
+    <div class="intro-points"><div><i class="bi bi-check-circle-fill"></i> Submit requests in seconds</div><div><i class="bi bi-check-circle-fill"></i> Track every decision</div><div><i class="bi bi-check-circle-fill"></i> One secure workspace</div></div>
+    <div class="intro-orb orb-one"></div><div class="intro-orb orb-two"></div>
+  </section>
+  <section class="auth-card-wrap"><div class="auth-card">
+    <div class="auth-icon"><i class="bi bi-person-lock"></i></div>
+    <div class="eyebrow text-primary">WELCOME BACK</div><h2>Sign in to LeaveDesk</h2><p class="text-secondary mb-4">Enter your account details to continue.</p>
+    <form method="post" action="{{ url_for('main.login') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="form-label" for="identifier">Full name or email</label><div class="input-icon mb-3"><i class="bi bi-person"></i><input class="form-control" id="identifier" type="text" name="identifier" placeholder="Enter your registered full name" autocomplete="username" required autofocus></div>
+      <label class="form-label" for="password">Password</label><div class="input-icon mb-4"><i class="bi bi-lock"></i><input class="form-control" id="password" type="password" name="password" placeholder="Enter your password" autocomplete="current-password" required></div>
+      <button class="btn btn-primary w-100 btn-lg" type="submit">Sign in <i class="bi bi-arrow-right ms-2"></i></button>
+    </form>
+    <div class="text-center mt-3 small">New employee? <a href="{{ url_for('main.signup') }}" class="fw-semibold text-decoration-none">Create an account</a></div>
+    <div class="auth-foot"><i class="bi bi-shield-lock me-1"></i> Your session is protected and stored server-side. Admins can also sign in using their email.</div>
+  </div><div class="text-center text-secondary small mt-3">LeaveDesk · Leave Management System</div></section>
+</div>
+{% endblock %}
