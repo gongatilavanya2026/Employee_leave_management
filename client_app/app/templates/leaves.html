@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Leave requests | LeaveDesk{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">WORKSPACE / REQUESTS</div><h1>Leave requests</h1><p>Review the request history and current decisions.</p></div><a href="{{ url_for('main.dashboard') }}" class="btn btn-light border"><i class="bi bi-arrow-left me-2"></i>Overview</a></div>
+<div class="content-card"><div class="filter-row mb-3"><a class="filter-pill {% if not active_status %}active{% endif %}" href="{{ url_for('main.leaves_page') }}">All</a>{% for status in ['Pending','Approved','Rejected'] %}<a class="filter-pill {% if active_status == status %}active{% endif %}" href="{{ url_for('main.leaves_page', status=status) }}">{{ status }}</a>{% endfor %}</div><div id="leave-list">{% include 'leave_table.html' %}</div></div>
+{% include 'modals.html' %}
+{% endblock %}
