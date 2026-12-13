@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Create employee account | LeaveDesk{% endblock %}
+{% block auth_content %}
+<div class="auth-layout">
+  <section class="auth-intro">
+    <div class="eyebrow">EMPLOYEE EXPERIENCE</div>
+    <h1>Your time,<br><span>your workspace.</span></h1>
+    <p>Create your employee account to request leave, follow approvals and keep your leave history in one secure place.</p>
+    <div class="intro-points">
+      <div><i class="bi bi-check-circle-fill"></i> Register with your full name</div>
+      <div><i class="bi bi-check-circle-fill"></i> Track your leave requests</div>
+      <div><i class="bi bi-check-circle-fill"></i> Secure password protection</div>
+    </div>
+    <div class="intro-orb orb-one"></div><div class="intro-orb orb-two"></div>
+  </section>
+  <section class="auth-card-wrap">
+    <div class="auth-icon"><i class="bi bi-person-plus"></i></div>
+    <div class="eyebrow text-primary">NEW EMPLOYEE</div>
+    <h2>Create your account</h2>
+    <p class="text-secondary mb-4">Use your details to register. All self-registered accounts have the Employee role.</p>
+    <form method="post" action="{{ url_for('main.signup') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="form-label" for="full_name">Full name</label>
+      <div class="input-icon mb-3"><i class="bi bi-person"></i><input class="form-control" id="full_name" name="full_name" type="text" minlength="2" maxlength="120" placeholder="Enter your full name" autocomplete="name" required autofocus></div>
+      <label class="form-label" for="email">Email address</label>
+      <div class="input-icon mb-3"><i class="bi bi-envelope"></i><input class="form-control" id="email" name="email" type="email" maxlength="254" placeholder="you@company.com" autocomplete="email" required></div>
+      <label class="form-label" for="password">Password</label>
+      <div class="input-icon mb-3"><i class="bi bi-lock"></i><input class="form-control" id="password" name="password" type="password" minlength="8" maxlength="128" placeholder="At least 8 characters" autocomplete="new-password" required></div>
+      <label class="form-label" for="confirm_password">Confirm password</label>
+      <div class="input-icon mb-4"><i class="bi bi-shield-check"></i><input class="form-control" id="confirm_password" name="confirm_password" type="password" minlength="8" maxlength="128" placeholder="Enter password again" autocomplete="new-password" required></div>
+      <button class="btn btn-primary w-100 btn-lg" type="submit">Create employee account <i class="bi bi-arrow-right ms-2"></i></button>
+    </form>
+    <div class="text-center mt-3 small">Already registered? <a href="{{ url_for('main.login') }}" class="fw-semibold text-decoration-none">Sign in</a></div>
+    <div class="auth-foot"><i class="bi bi-shield-lock me-1"></i> Passwords are securely hashed. Public registration cannot create administrator accounts.</div>
+  </section>
+</div>
+{% endblock %}
